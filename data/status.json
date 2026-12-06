@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-06T13:22:58Z",
-  "updated_jst": "2026-12-06 22:22:58 JST",
+  "updated_utc": "2026-12-06T17:07:17Z",
+  "updated_jst": "2026-12-07 02:07:17 JST",
   "ok": true,
   "error_count": 0,
   "errors": [],
@@ -10,17 +10,17 @@
       "rows": 120,
       "first_time_utc": "2026-08-09T00:00:00Z",
       "last_time_utc": "2026-12-06T00:00:00Z",
-      "last_close": 46631.7,
+      "last_close": 46705.6,
       "last_closed_time_utc": "2026-12-05T00:00:00Z",
       "source": "kraken:XBTUSD:1440"
     },
     "BTC_4h": {
       "ok": true,
       "rows": 120,
-      "first_time_utc": "2026-11-16T16:00:00Z",
-      "last_time_utc": "2026-12-06T12:00:00Z",
-      "last_close": 46633.6,
-      "last_closed_time_utc": "2026-12-06T08:00:00Z",
+      "first_time_utc": "2026-11-16T20:00:00Z",
+      "last_time_utc": "2026-12-06T16:00:00Z",
+      "last_close": 46705.6,
+      "last_closed_time_utc": "2026-12-06T12:00:00Z",
       "source": "kraken:XBTUSD:240"
     },
     "ETH_1d": {
@@ -28,17 +28,17 @@
       "rows": 120,
       "first_time_utc": "2026-08-09T00:00:00Z",
       "last_time_utc": "2026-12-06T00:00:00Z",
-      "last_close": 1430.64,
+      "last_close": 1449.98,
       "last_closed_time_utc": "2026-12-05T00:00:00Z",
       "source": "kraken:ETHUSD:1440"
     },
     "ETH_4h": {
       "ok": true,
       "rows": 120,
-      "first_time_utc": "2026-11-16T16:00:00Z",
-      "last_time_utc": "2026-12-06T12:00:00Z",
-      "last_close": 1430.64,
-      "last_closed_time_utc": "2026-12-06T08:00:00Z",
+      "first_time_utc": "2026-11-16T20:00:00Z",
+      "last_time_utc": "2026-12-06T16:00:00Z",
+      "last_close": 1449.98,
+      "last_closed_time_utc": "2026-12-06T12:00:00Z",
       "source": "kraken:ETHUSD:240"
     },
     "ADA_1d": {
@@ -46,17 +46,17 @@
       "rows": 120,
       "first_time_utc": "2026-08-09T00:00:00Z",
       "last_time_utc": "2026-12-06T00:00:00Z",
-      "last_close": 0.127058,
+      "last_close": 0.129527,
       "last_closed_time_utc": "2026-12-05T00:00:00Z",
       "source": "kraken:ADAUSD:1440"
     },
     "ADA_4h": {
       "ok": true,
       "rows": 120,
-      "first_time_utc": "2026-11-16T16:00:00Z",
-      "last_time_utc": "2026-12-06T12:00:00Z",
-      "last_close": 0.127058,
-      "last_closed_time_utc": "2026-12-06T08:00:00Z",
+      "first_time_utc": "2026-11-16T20:00:00Z",
+      "last_time_utc": "2026-12-06T16:00:00Z",
+      "last_close": 0.129527,
+      "last_closed_time_utc": "2026-12-06T12:00:00Z",
       "source": "kraken:ADAUSD:240"
     },
     "USDJPY_1d": {
