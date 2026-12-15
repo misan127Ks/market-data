@@ -3,7 +3,8 @@ name: Fetch CFTC COT (Gold)
 on:
   schedule:
     # COT is normally released Friday 15:30 ET (20:30 UTC in winter, 19:30 UTC in summer).
-    - cron: "41 21 * * 5"   # Fri 21:41 UTC = Sat 06:41 JST (main run)
+    - cron: "47 20 * * 5"   # Fri 20:47 UTC = Sat 05:47 JST (main run, before the 06:43 JST morning task)
+    - cron: "41 21 * * 5"   # Fri 21:41 UTC = Sat 06:41 JST (backup; GitHub sometimes skips or delays scheduled runs)
     - cron: "41 3 * * 6"    # Sat 03:41 UTC = Sat 12:41 JST (backup)
     - cron: "41 21 * * 1"   # Mon 21:41 UTC = Tue 06:41 JST (holiday-delayed releases)
   workflow_dispatch: {}
