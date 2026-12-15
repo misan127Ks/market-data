@@ -1,0 +1,52 @@
+name: Fetch CFTC COT (Gold)
+
+on:
+  schedule:
+    # COT is normally released Friday 15:30 ET (20:30 UTC in winter, 19:30 UTC in summer).
+    - cron: "41 21 * * 5"   # Fri 21:41 UTC = Sat 06:41 JST (main run)
+    - cron: "41 3 * * 6"    # Sat 03:41 UTC = Sat 12:41 JST (backup)
+    - cron: "41 21 * * 1"   # Mon 21:41 UTC = Tue 06:41 JST (holiday-delayed releases)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-commit   # shared with fetch-candles so pushes never race
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Fetch COT
+        run: python scripts/fetch_cot.py
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/COT_GOLD_disagg.csv data/cot_status.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "data: update COT gold $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((10 * i))
+          done
+          echo "::error::push failed 3 times"
+          exit 1

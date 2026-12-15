@@ -2,14 +2,17 @@ name: Fetch candles
 
 on:
   schedule:
-    - cron: "17 */4 * * *"   # every 4 hours at :17 (UTC)
+    # GitHub drops many scheduled runs (since 2026-12-11 only ~1-2 of 6 per day started).
+    # Run hourly so enough runs actually start; each run is cheap on a public repo.
+    - cron: "17 * * * *"     # every hour at :17 (UTC)
+    - cron: "47 20 * * *"    # 20:47 UTC = 05:47 JST, extra run before the 06:43 JST morning task
   workflow_dispatch: {}
 
 permissions:
   contents: write
 
 concurrency:
-  group: fetch-candles
+  group: market-data-commit   # shared with fetch-cot so pushes never race
   cancel-in-progress: false
 
 jobs:
@@ -27,19 +30,24 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Fetch candles
-        run: python scripts/fetch_candles.py
+        # Hard limit so a stalled source cannot kill the whole job before the commit step.
+        run: timeout 540 python scripts/fetch_candles.py || echo "::warning::fetch_candles.py failed or timed out; committing whatever was written"
 
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add data/*_1d.csv data/*_4h.csv data/status.json
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
           fi
           git commit -m "data: update candles $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && break
-            sleep 5
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((10 * i))
           done
+          echo "::error::push failed 3 times"
+          exit 1
