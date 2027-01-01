@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2027-01-01T01:42:41Z",
-  "updated_jst": "2027-01-01 10:42:41 JST",
+  "updated_utc": "2027-01-01T08:18:49Z",
+  "updated_jst": "2027-01-01 17:18:49 JST",
   "ok": true,
   "error_count": 0,
   "errors": [],
@@ -10,17 +10,17 @@
       "rows": 120,
       "first_time_utc": "2026-09-04T00:00:00Z",
       "last_time_utc": "2027-01-01T00:00:00Z",
-      "last_close": 49162.6,
+      "last_close": 49365.4,
       "last_closed_time_utc": "2026-12-31T00:00:00Z",
       "source": "kraken:XBTUSD:1440"
     },
     "BTC_4h": {
       "ok": true,
       "rows": 120,
-      "first_time_utc": "2026-12-12T04:00:00Z",
-      "last_time_utc": "2027-01-01T00:00:00Z",
-      "last_close": 49162.6,
-      "last_closed_time_utc": "2026-12-31T20:00:00Z",
+      "first_time_utc": "2026-12-12T12:00:00Z",
+      "last_time_utc": "2027-01-01T08:00:00Z",
+      "last_close": 49367.4,
+      "last_closed_time_utc": "2027-01-01T04:00:00Z",
       "source": "kraken:XBTUSD:240"
     },
     "ETH_1d": {
@@ -28,17 +28,17 @@
       "rows": 120,
       "first_time_utc": "2026-09-04T00:00:00Z",
       "last_time_utc": "2027-01-01T00:00:00Z",
-      "last_close": 1586.53,
+      "last_close": 1601.37,
       "last_closed_time_utc": "2026-12-31T00:00:00Z",
       "source": "kraken:ETHUSD:1440"
     },
     "ETH_4h": {
       "ok": true,
       "rows": 120,
-      "first_time_utc": "2026-12-12T04:00:00Z",
-      "last_time_utc": "2027-01-01T00:00:00Z",
-      "last_close": 1586.53,
-      "last_closed_time_utc": "2026-12-31T20:00:00Z",
+      "first_time_utc": "2026-12-12T12:00:00Z",
+      "last_time_utc": "2027-01-01T08:00:00Z",
+      "last_close": 1601.37,
+      "last_closed_time_utc": "2027-01-01T04:00:00Z",
       "source": "kraken:ETHUSD:240"
     },
     "ADA_1d": {
@@ -46,40 +46,40 @@
       "rows": 120,
       "first_time_utc": "2026-09-04T00:00:00Z",
       "last_time_utc": "2027-01-01T00:00:00Z",
-      "last_close": 0.123229,
+      "last_close": 0.125511,
       "last_closed_time_utc": "2026-12-31T00:00:00Z",
       "source": "kraken:ADAUSD:1440"
     },
     "ADA_4h": {
       "ok": true,
       "rows": 120,
-      "first_time_utc": "2026-12-12T04:00:00Z",
-      "last_time_utc": "2027-01-01T00:00:00Z",
-      "last_close": 0.123229,
-      "last_closed_time_utc": "2026-12-31T20:00:00Z",
+      "first_time_utc": "2026-12-12T12:00:00Z",
+      "last_time_utc": "2027-01-01T08:00:00Z",
+      "last_close": 0.125511,
+      "last_closed_time_utc": "2027-01-01T04:00:00Z",
       "source": "kraken:ADAUSD:240"
     },
     "USDJPY_1d": {
       "ok": true,
       "rows": 120,
-      "first_time_utc": "2026-08-03T00:00:00Z",
-      "last_time_utc": "2026-12-31T00:00:00Z",
-      "last_close": 162.75,
+      "first_time_utc": "2026-08-04T00:00:00Z",
+      "last_time_utc": "2027-01-01T00:00:00Z",
+      "last_close": 162.55,
       "last_closed_time_utc": "2026-12-31T00:00:00Z",
       "source": "yfinance:USDJPY=X:1h->1d",
-      "hourly_rows": 4685,
-      "hourly_last_utc": "2026-12-31T22:00:00Z"
+      "hourly_rows": 4690,
+      "hourly_last_utc": "2027-01-01T08:00:00Z"
     },
     "USDJPY_4h": {
       "ok": true,
       "rows": 120,
-      "first_time_utc": "2026-12-03T12:00:00Z",
-      "last_time_utc": "2026-12-31T20:00:00Z",
-      "last_close": 162.75,
-      "last_closed_time_utc": "2026-12-31T20:00:00Z",
+      "first_time_utc": "2026-12-04T00:00:00Z",
+      "last_time_utc": "2027-01-01T08:00:00Z",
+      "last_close": 162.55,
+      "last_closed_time_utc": "2027-01-01T04:00:00Z",
       "source": "yfinance:USDJPY=X:1h->4h",
-      "hourly_rows": 4685,
-      "hourly_last_utc": "2026-12-31T22:00:00Z"
+      "hourly_rows": 4690,
+      "hourly_last_utc": "2027-01-01T08:00:00Z"
     },
     "GOLD_1d": {
       "ok": true,
